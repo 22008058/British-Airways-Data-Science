@@ -125,7 +125,8 @@ PowerPoint        Executive summary slide deck
 
 🚀 How to Run
 
-bash# 1. Clone the repository
+bash
+# 1. Clone the repository
 
 git clone https://github.com/22008058/british-airways-data-science.git
 cd british-airways-data-science
