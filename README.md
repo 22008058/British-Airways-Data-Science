@@ -1,22 +1,22 @@
-✈️ British Airways — Data Science Virtual Experience
+British Airways — Data Science Virtual Experience
 
 British Airways Data Science Virtual Experience | Forage
 
 This project was completed as part of the British Airways Data Science Virtual Experience Programme on Forage. The dataset is synthetic and intended for educational purposes only.
 
-📋 Project Overview
+Project Overview
 
 British Airways needed to move from reactive to proactive customer engagement. This project tackles two real planning challenges — lounge capacity at Heathrow Terminal 3 and predicting which customers will complete a booking — using data analysis, feature engineering, and machine learning.
 
-📁 Task 1 — Lounge Eligibility Lookup Table
+Task 1 — Lounge Eligibility Lookup Table
 
-1️⃣ Problem — What Real-World Issue Were We Solving?
+1. Problem — What Real-World Issue Were We Solving?
 
 Heathrow Terminal 3 has three BA lounges — the Concorde Room, the First Lounge, and the Club Lounge — each serving a different tier of passenger. The planning team needed to know, for any given day, how many passengers on departing flights would be eligible for each lounge tier.
 The challenge was that future schedules are not always finalised. Aircraft types change, seat configurations shift, and exact passenger counts are unknown weeks in advance. BA needed a model that could estimate lounge demand using only the basic information available early — route, region, and time of day — without requiring per-flight seat data.
 Without a reliable estimate, BA either overstaffs lounges (wasting cost) or understaffs them (damaging the premium passenger experience).
 
-2️⃣ Why the Default Approach Was Not Enough
+2. Why the Default Approach Was Not Enough
 
 The naive approach would be to calculate lounge eligibility flight by flight, using exact aircraft and seat data for every departure. This fails for three reasons:
 
@@ -26,7 +26,7 @@ Too granular to be useful. Planners need a simple rule they can apply quickly �
 
 A lookup table that groups flights by the three most stable and knowable variables — haul type, arrival region, and time of day — solves all three problems at once.
 
-3️⃣ What I Did — Concrete Technical Decisions
+3. What I Did — Concrete Technical Decisions
 
 Analysed the full 10,000-flight Summer 2025 BA schedule to understand demand patterns
 Grouped all flights into 7 categories based on Route Type × Region × Time of Day
@@ -40,7 +40,7 @@ Group            Tier
 1 %Tier 2 %Tier 3 %Long-Haul — North America0.3%3.0%11.0%Long-Haul — Asia0.3%3.0%11.0%Long-Haul — Middle East0.2%2.5%10.5%Short-Haul Europe — Morning (05–12h)0.4%5.0%18.0%Short-Haul Europe — Lunchtime (12–14h)0.3%4.5%17.0%Short-Haul Europe — Afternoon (14–18h)0.2%4.0%16.0%Short-Haul Europe — Evening (18–24h)0.2%3.5%15.0%
 Key finding: Short-haul European morning departures carry the highest lounge eligibility at every tier — driven by peak business traveller density. Evening leisure flights show the lowest rates, with a 43% difference in Tier 2 eligibility between morning and evening slots.
 
-4️⃣ Business Impact — Why This Solution Mattered
+4. Business Impact — Why This Solution Mattered
 
 Lounge planning is now scalable. The lookup table applies to any future Terminal 3 schedule in seconds — no aircraft or seat data required.
 Staffing decisions can be made earlier. BA can estimate lounge demand weeks before a schedule is finalised, allowing earlier staffing and catering orders.
@@ -49,9 +49,9 @@ The model is reusable. When new routes or regions are added, only one row needs 
 
 
 
-📁 Task 2 — Customer Booking Prediction Model
+Task 2 — Customer Booking Prediction Model
 
-1️⃣ Problem — What Real-World Issue Were We Solving?
+1. Problem — What Real-World Issue Were We Solving?
 
 British Airways operates in one of the most competitive industries in the world. Customers today research flights across multiple platforms, compare prices for weeks, and often abandon their booking journey entirely. By the time a customer arrives at the airport, the window to influence their decision has already closed.
 BA needed a way to identify — in advance — which customers browsing their platform were genuinely likely to complete a booking. Without this capability:
@@ -62,20 +62,20 @@ BA was being reactive rather than proactive in acquiring customers
 
 The specific question: Can we predict whether a customer will complete a booking using only the data available at the moment they are browsing?
 
-2️⃣ Why the Default Approach Was Not Enough
+2. Why the Default Approach Was Not Enough
 
 ① Accuracy is a completely misleading metric here
 Only 14.96% of customers in the dataset completed a booking. A model that simply predicts "nobody books" achieves 85% accuracy while being entirely useless. Any standard model trained to maximise accuracy would learn to predict the majority class and catch almost zero real bookers.
 Naive model: always predict "no booking"
-→ Accuracy : 85.0%  ✅ looks impressive
-→ Recall   :  0.0%  ❌ catches zero actual bookers
-→ ROC-AUC  : 50.0%  ❌ no better than a coin flip
+→ Accuracy : 85.0%   looks impressive
+→ Recall   :  0.0%   catches zero actual bookers
+→ ROC-AUC  : 50.0%   no better than a coin flip
 ② The raw features do not capture purchase intent
 The dataset contains columns like flight_day and purchase_lead in their raw form. A plain model would treat Monday and Sunday the same, and treat a customer browsing 8 days before departure the same as one browsing 300 days out. The meaningful signal — that the 7–30 day window converts at significantly higher rates — only becomes visible through feature engineering.
 ③ Class imbalance breaks standard training
 With an 85:15 split, a standard Random Forest without balancing will heavily favour predicting the majority class. The model needs to be explicitly told to treat both classes fairly — otherwise it will sacrifice recall on the minority class (actual bookers) to maximise overall accuracy.
 
-3️⃣ What I Did — Concrete Technical Decisions
+3. What I Did — Concrete Technical Decisions
 
 Feature Engineering — 4 new features created:
 FeatureLogicReasoningis_weekendSat or Sun = 1Weekend departures attract leisure travellers with different booking intentis_peak_hour06–10h or 16–20h = 1Peak hours cluster business travellers who book with higher intentadd_ons_totalbaggage + seat + mealsSelecting add-ons mid-session is a strong real-time purchase intent signalbooking_urgencyOrdinal 0–3 by days to departure7–30 day window shows highest conversion — this encodes that pattern
@@ -97,7 +97,7 @@ MetricScoreInterpretationAccuracy73.5%Not the primary metric — misleading with
 Top 5 Predictors:
 RankFeatureImportance1Booking Origin0.3332Length of Stay0.1213Booking Lead Time0.1014Flight Duration0.0935Flight Hour0.069
 
-4️⃣ Business Impact — Why This Solution Mattered
+4. Business Impact — Why This Solution Mattered
 
 Proactive targeting is now possible.
 With a 75.8% ROC-AUC, BA can score every browsing customer and prioritise marketing outreach to those most likely to convert — before they leave the platform or book with a competitor.
@@ -110,7 +110,7 @@ Instead of treating all 50,000 customers equally, the model identifies the ~7,50
 Long-haul customers are more committed.
 Flight duration is the 4th most important predictor. Long-haul passengers complete bookings at higher rates — BA can prioritise upgrade offers and loyalty incentives on these routes where the return on investment is highest.
 
-🛠️ Tools Used
+Tools Used
 
 Tool                  Purpose
 
@@ -123,7 +123,7 @@ PowerPoint        Executive summary slide deck
 
 
 
-🚀 How to Run
+How to Run
 
 bash
 # 1. Clone the repository
@@ -138,6 +138,6 @@ pip install pandas scikit-learn matplotlib seaborn openpyxl
 # 3. Open the notebook
 jupyter notebook task2_booking_prediction/booking_prediction.ipynb
 
-👤 Author
+Author
 
 Phumlani Mbatha
